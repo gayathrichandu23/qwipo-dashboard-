@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qwipo B2B Dashboard</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f6fa;
+      color: #333;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 30px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc); /* Qwipo colors */
+      color: white;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    header .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    header input {
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: none;
+      width: 250px;
+    }
+
+    /* Nav Buttons */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    nav button {
+      background: #f2f2f7;
+      border: none;
+      padding: 10px 18px;
+      margin: 6px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav button i {
+      font-size: 15px;
+      color: #6a11cb;
+    }
+
+    nav button:hover {
+      background: #6a11cb;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    nav button:hover i {
+      color: white;
+    }
+
+    /* Product Grid */
+    #content {
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin: 10px 0 5px;
+      color: #6a11cb;
+    }
+
+    .card p {
+      font-weight: bold;
+      color: #2575fc;
+    }
+
+    .card button {
+      background: #2575fc;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      margin-top: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: #6a11cb;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://qwipo.com/assets/img/logo.png" alt="Qwipo Logo">
+    <h1>Qwipo B2B</h1>
+  </div>
+  <div class="right">
+    <input type="text" placeholder="Search for bulk products...">
+    <span><i class="fa-solid fa-cart-shopping"></i> Cart</span>
+    <span><i class="fa-solid fa-user"></i> Profile</span>
+  </div>
+</header>
+
+<nav>
+  <button onclick="showHome()"><i class="fa-solid fa-house"></i> Home</button>
+  <button onclick="showProducts('Staples & Grains')"><i class="fa-solid fa-wheat-awn"></i> Staples & Grains</button>
+  <button onclick="showProducts('Packaged Foods')"><i class="fa-solid fa-box"></i> Packaged Foods</button>
+  <button onclick="showProducts('Beverages')"><i class="fa-solid fa-bottle-water"></i> Beverages</button>
+  <button onclick="showProducts('Dairy & Bakery')"><i class="fa-solid fa-cheese"></i> Dairy & Bakery</button>
+  <button onclick="showProducts('Personal Care')"><i class="fa-solid fa-soap"></i> Personal Care</button>
+  <button onclick="showProducts('Cleaning')"><i class="fa-solid fa-broom"></i> Cleaning</button>
+  <button onclick="showProducts('Baby Care')"><i class="fa-solid fa-baby"></i> Baby Care</button>
+  <button onclick="showProducts('Fresh Produce')"><i class="fa-solid fa-carrot"></i> Fresh Produce</button>
+  <button onclick="showProducts('Frozen & Chilled')"><i class="fa-solid fa-snowflake"></i> Frozen & Chilled</button>
+  <button onclick="showProducts('Stationery')"><i class="fa-solid fa-pen"></i> Stationery</button>
+  <button onclick="showProducts('Festive')"><i class="fa-solid fa-gift"></i> Festive</button>
+  <button onclick="showProducts('Seasonal')"><i class="fa-solid fa-sun"></i> Seasonal</button>
+</nav>
+
+<div id="content"></div>
+
+<script>
+  // Example Data (use your existing dataset here)
+  const homeData = {
+    recommended: [
+      {name:"Rice Bag 50kg", price:"₹2200 per bag"},
+      {name:"Sunflower Oil 15L", price:"₹1800 per tin"},
+      {name:"Biscuit Carton (50 packs)", price:"₹750 per carton"},
+      {name:"Wheat Flour 25kg", price:"₹1100 per bag"},
+      {name:"Green Tea 1kg", price:"₹900 per pack"},
+    ],
+    bulk: [
+      {name:"Soft Drink Crate (24 bottles)", price:"₹480"},
+      {name:"Detergent 10kg", price:"₹700"},
+      {name:"Chocolate Box 2kg", price:"₹1200"},
+      {name:"UHT Milk 12L", price:"₹600"},
+      {name:"Whole Wheat Bread 1kg", price:"₹65"}
+    ]
+  };
+
+  const products = {
+    "Staples & Grains": [
+      {name:"Basmati Rice", price:"₹80/kg"},
+      {name:"Toor Dal", price:"₹120/kg"},
+    ],
+    "Beverages": [
+      {name:"Coca Cola 2L", price:"₹85"},
+      {name:"Green Tea Box", price:"₹200"},
+    ]
+  };
+
+  function showHome() {
+    const content = document.getElementById("content");
+    content.innerHTML = `
+      <h2>Recommended for You</h2>
+      <div class="product-grid">
+        ${homeData.recommended.map(item => `
+          <div class="card">
+            <h3>${item.name}</h3>
+            <p>${item.price}</p>
+            <button>Add to Cart</button>
+          </div>`).join("")}
+      </div>
+      <h2>Bulk Offers</h2>
+      <div class="product-grid">
+        ${homeData.bulk.map(item => `
+          <div class="card">
+            <h3>${item.name}</h3>
+            <p>${item.price}</p>
+            <button>Add to Cart</button>
+          </div>`).join("")}
+      </div>
+    `;
+  }
+
+  function showProducts(category) {
+    const content = document.getElementById("content");
+    if (!products[category]) {
+      content.innerHTML = `<h2>${category}</h2><p>No products available yet.</p>`;
+      return;
+    }
+    content.innerHTML = `<h2>${category}</h2>
+      <div class="product-grid">
+        ${products[category].map(item => `
+          <div class="card">
+            <h3>${item.name}</h3>
+            <p>${item.price}</p>
+            <button>Add to Cart</button>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  // Load home on start
+  showHome();
+</script>
+
+</body>
+</html>
